@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Selamat Tahun Baru 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <!-- Comic Neue: cadangan untuk HP yang tidak punya Comic Sans MS -->
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="stage" id="stage">
+    <!-- Simpan fotomu dengan nama foto.jpg di folder yang sama -->
+    <div class="background"></div>
+
+    <!-- Simpan videomu dengan nama video.mp4 di folder yang sama -->
+    <video id="video" src="video.mp4" preload="auto" muted playsinline loop></video>
+
+    <canvas id="sky"></canvas>
+    <canvas id="snow"></canvas>
+
+    <section class="screen active" id="intro">
+      <button type="button" id="startBtn">Mulai</button>
+    </section>
+
+    <section class="screen" id="countdown">
+      <div id="number">10</div>
+    </section>
+
+    <section class="screen" id="greeting">
+      <div class="hanger" style="left:3%;animation-delay:-0s">
+        <i style="height:13cqh"></i>
+        <svg viewBox="-24 -24 48 48" style="width:11cqw" fill="none" stroke="#e6f6ff" stroke-width="2.4" stroke-linecap="round"><g transform="rotate(0)"><path d="M0 0V-20M0 -9L-6 -15M0 -9L6 -15M0 -15L-4 -19M0 -15L4 -19"/></g><g transform="rotate(60)"><path d="M0 0V-20M0 -9L-6 -15M0 -9L6 -15M0 -15L-4 -19M0 -15L4 -19"/></g><g transform="rotate(120)"><path d="M0 0V-20M0 -9L-6 -15M0 -9L6 -15M0 -15L-4 -19M0 -15L4 -19"/></g><g transform="rotate(180)"><path d="M0 0V-20M0 -9L-6 -15M0 -9L6 -15M0 -15L-4 -19M0 -15L4 -19"/></g><g transform="rotate(240)"><path d="M0 0V-20M0 -9L-6 -15M0 -9L6 -15M0 -15L-4 -19M0 -15L4 -19"/></g><g transform="rotate(300)"><path d="M0 0V-20M0 -9L-6 -15M0 -9L6 -15M0 -15L-4 -19M0 -15L4 -19"/></g><circle r="4" fill="#9fdcff"/></svg>
+      </div>
+      <div class="hanger" style="left:17%;animation-delay:-1.2s">
+        <i style="height:6cqh"></i>
+        <svg viewBox="-24 -24 48 48" style="width:8cqw" fill="none" stroke="#e6f6ff" stroke-width="2.4" stroke-linecap="round"><g transform="rotate(0)"><path d="M0 0V-20M0 -9L-6 -15M0 -9L6 -15M0 -15L-4 -19M0 -15L4 -19"/></g><g transform="rotate(60)"><path d="M0 0V-20M0 -9L-6 -15M0 -9L6 -15M0 -15L-4 -19M0 -15L4 -19"/></g><g transform="rotate(120)"><path d="M0 0V-20M0 -9L-6 -15M0 -9L6 -15M0 -15L-4 -19M0 -15L4 -19"/></g><g transform="rotate(180)"><path d="M0 0V-20M0 -9L-6 -15M0 -9L6 -15M0 -15L-4 -19M0 -15L4 -19"/></g><g transform="rotate(240)"><path d="M0 0V-20M0 -9L-6 -15M0 -9L6 -15M0 -15L-4 -19M0 -15L4 -19"/></g><g transform="rotate(300)"><path d="M0 0V-20M0 -9L-6 -15M0 -9L6 -15M0 -15L-4 -19M0 -15L4 -19"/></g><circle r="4" fill="#9fdcff"/></svg>
+      </div>
+      <div class="hanger" style="left:33%;animation-delay:-2.1s">
+        <i style="height:9cqh"></i>
+        <svg viewBox="-24 -24 48 48" style="width:7cqw" fill="none" stroke="#e6f6ff" stroke-width="2.4" stroke-linecap="round"><g transform="rotate(0)"><path d="M0 0V-20M0 -9L-6 -15M0 -9L6 -15M0 -15L-4 -19M0 -15L4 -19"/></g><g transform="rotate(60)"><path d="M0 0V-20M0 -9L-6 -15M0 -9L6 -15M0 -15L-4 -19M0 -15L4 -19"/></g><g transform="rotate(120)"><path d="M0 0V-20M0 -9L-6 -15M0 -9L6 -15M0 -15L-4 -19M0 -15L4 -19"/></g><g transform="rotate(180)"><path d="M0 0V-20M0 -9L-6 -15M0 -9L6 -15M0 -15L-4 -19M0 -15L4 -19"/></g><g transform="rotate(240)"><path d="M0 0V-20M0 -9L-6 -15M0 -9L6 -15M0 -15L-4 -19M0 -15L4 -19"/></g><g transform="rotate(300)"><path d="M0 0V-20M0 -9L-6 -15M0 -9L6 -15M0 -15L-4 -19M0 -15L4 -19"/></g><circle r="4" fill="#9fdcff"/></svg>
+      </div>
+      <div class="hanger" style="left:58%;animation-delay:-0.6s">
+        <i style="height:7cqh"></i>
+        <svg viewBox="-24 -24 48 48" style="width:7cqw" fill="none" stroke="#e6f6ff" stroke-width="2.4" stroke-linecap="round"><g transform="rotate(0)"><path d="M0 0V-20M0 -9L-6 -15M0 -9L6 -15M0 -15L-4 -19M0 -15L4 -19"/></g><g transform="rotate(60)"><path d="M0 0V-20M0 -9L-6 -15M0 -9L6 -15M0 -15L-4 -19M0 -15L4 -19"/></g><g transform="rotate(120)"><path d="M0 0V-20M0 -9L-6 -15M0 -9L6 -15M0 -15L-4 -19M0 -15L4 -19"/></g><g transform="rotate(180)"><path d="M0 0V-20M0 -9L-6 -15M0 -9L6 -15M0 -15L-4 -19M0 -15L4 -19"/></g><g transform="rotate(240)"><path d="M0 0V-20M0 -9L-6 -15M0 -9L6 -15M0 -15L-4 -19M0 -15L4 -19"/></g><g transform="rotate(300)"><path d="M0 0V-20M0 -9L-6 -15M0 -9L6 -15M0 -15L-4 -19M0 -15L4 -19"/></g><circle r="4" fill="#9fdcff"/></svg>
+      </div>
+      <div class="hanger" style="left:73%;animation-delay:-1.7s">
+        <i style="height:11cqh"></i>
+        <svg viewBox="-24 -24 48 48" style="width:9cqw" fill="none" stroke="#e6f6ff" stroke-width="2.4" stroke-linecap="round"><g transform="rotate(0)"><path d="M0 0V-20M0 -9L-6 -15M0 -9L6 -15M0 -15L-4 -19M0 -15L4 -19"/></g><g transform="rotate(60)"><path d="M0 0V-20M0 -9L-6 -15M0 -9L6 -15M0 -15L-4 -19M0 -15L4 -19"/></g><g transform="rotate(120)"><path d="M0 0V-20M0 -9L-6 -15M0 -9L6 -15M0 -15L-4 -19M0 -15L4 -19"/></g><g transform="rotate(180)"><path d="M0 0V-20M0 -9L-6 -15M0 -9L6 -15M0 -15L-4 -19M0 -15L4 -19"/></g><g transform="rotate(240)"><path d="M0 0V-20M0 -9L-6 -15M0 -9L6 -15M0 -15L-4 -19M0 -15L4 -19"/></g><g transform="rotate(300)"><path d="M0 0V-20M0 -9L-6 -15M0 -9L6 -15M0 -15L-4 -19M0 -15L4 -19"/></g><circle r="4" fill="#9fdcff"/></svg>
+      </div>
+      <div class="hanger" style="left:87%;animation-delay:-2.6s">
+        <i style="height:5cqh"></i>
+        <svg viewBox="-24 -24 48 48" style="width:11cqw" fill="none" stroke="#e6f6ff" stroke-width="2.4" stroke-linecap="round"><g transform="rotate(0)"><path d="M0 0V-20M0 -9L-6 -15M0 -9L6 -15M0 -15L-4 -19M0 -15L4 -19"/></g><g transform="rotate(60)"><path d="M0 0V-20M0 -9L-6 -15M0 -9L6 -15M0 -15L-4 -19M0 -15L4 -19"/></g><g transform="rotate(120)"><path d="M0 0V-20M0 -9L-6 -15M0 -9L6 -15M0 -15L-4 -19M0 -15L4 -19"/></g><g transform="rotate(180)"><path d="M0 0V-20M0 -9L-6 -15M0 -9L6 -15M0 -15L-4 -19M0 -15L4 -19"/></g><g transform="rotate(240)"><path d="M0 0V-20M0 -9L-6 -15M0 -9L6 -15M0 -15L-4 -19M0 -15L4 -19"/></g><g transform="rotate(300)"><path d="M0 0V-20M0 -9L-6 -15M0 -9L6 -15M0 -15L-4 -19M0 -15L4 -19"/></g><circle r="4" fill="#9fdcff"/></svg>
+      </div>
+      <svg class="bells" viewBox="0 0 120 80" stroke="#1d2b53" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+        <g transform="translate(4 0)"><path d="M30 14Q52 16 52 48L60 60H0L8 48Q8 16 30 14Z" fill="#ffcf40"/><path d="M16 46Q16 24 28 22" fill="none" stroke="#fff3b0" stroke-width="5"/><circle cx="30" cy="66" r="7" fill="#e0a420"/></g><g transform="translate(56 0)"><path d="M30 14Q52 16 52 48L60 60H0L8 48Q8 16 30 14Z" fill="#ffcf40"/><path d="M16 46Q16 24 28 22" fill="none" stroke="#fff3b0" stroke-width="5"/><circle cx="30" cy="66" r="7" fill="#e0a420"/></g>
+        <path d="M60 14Q34 -2 40 16Q44 26 60 14Q86 -2 80 16Q76 26 60 14Z" fill="#e8394a"/>
+      </svg>
+      <h1>Selamat<br>Tahun Baru<br><span>2027</span></h1>
+      <p> tahun depan OSN</p>
+      <svg class="snowman" viewBox="0 0 140 180" stroke="#1d2b53" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+        <ellipse cx="70" cy="170" rx="58" ry="8" fill="#9db8e6" stroke="none"/>
+        <path d="M30 104L6 86M14 92L10 78M110 104L134 80M124 90L136 92" fill="none" stroke="#6b4226" stroke-width="4"/>
+        <circle cx="70" cy="128" r="43" fill="#fff"/>
+        <path d="M105 104Q120 148 80 169Q112 160 113 128Q113 115 105 104Z" fill="#cfe0ff" stroke="none"/>
+        <circle cx="70" cy="60" r="36" fill="#fff"/>
+        <ellipse cx="56" cy="56" rx="6" ry="8" fill="#1d2b53"/><circle cx="58" cy="52" r="2.8" fill="#fff"/><circle cx="54" cy="60" r="1.3" fill="#fff"/><ellipse cx="84" cy="56" rx="6" ry="8" fill="#1d2b53"/><circle cx="86" cy="52" r="2.8" fill="#fff"/><circle cx="82" cy="60" r="1.3" fill="#fff"/>
+        <ellipse cx="44" cy="70" rx="7" ry="4" fill="#ff9fb2" stroke="none"/><ellipse cx="96" cy="70" rx="7" ry="4" fill="#ff9fb2" stroke="none"/>
+        <path d="M68 66L90 72L68 75Z" fill="#ff9a3c" stroke-width="2"/>
+        <path d="M60 80Q70 90 80 80" fill="none"/>
+        <path d="M40 88Q70 104 100 88L103 101Q70 118 37 101Z" fill="#e8394a"/>
+        <path d="M86 104L98 138L82 141L76 108Z" fill="#e8394a"/>
+        <path d="M38 36Q40 4 70 6Q100 4 102 36Z" fill="#e8394a"/>
+        <rect x="34" y="28" width="72" height="13" rx="6" fill="#fff"/>
+        <circle cx="70" cy="8" r="9" fill="#fff"/>
+        <circle cx="70" cy="125" r="4" fill="#1d2b53"/><circle cx="70" cy="142" r="4" fill="#1d2b53"/>
+      </svg>
+      <svg class="gifts" viewBox="0 0 140 140" stroke="#1d2b53" stroke-width="3" stroke-linejoin="round">
+        <ellipse cx="70" cy="130" rx="62" ry="8" fill="#9db8e6" stroke="none"/>
+        <rect x="14" y="66" width="68" height="62" rx="5" fill="#4aa8ff"/>
+        <rect x="42" y="66" width="12" height="62" fill="#ffd45c"/>
+        <path d="M48 66Q20 40 34 38Q46 40 48 66Q50 40 62 38Q76 42 48 66Z" fill="#ffd45c"/>
+        <rect x="72" y="90" width="54" height="40" rx="5" fill="#ff5d73"/>
+        <rect x="93" y="90" width="11" height="40" fill="#fff"/>
+        <path d="M98 90Q76 72 88 70Q98 72 98 90Q98 72 108 70Q122 74 98 90Z" fill="#fff"/>
+        <path d="M102 20L108 34L123 36L112 46L115 61L102 53L89 61L92 46L81 36L96 34Z" fill="#ffe66b"/>
+      </svg>
+    </section>
+
+    <section class="screen" id="thanks">
+      <h2>Terima kasih<br>telah menyaksikan</h2>
+    </section>
+  </main>
+
+  <!-- Musik 1: saat hitung mundur -->
+  <audio id="music1" src="musik1.mp3" preload="auto" loop></audio>
+  <!-- Musik 2: saat kembang api -->
+  <audio id="music2" src="musik2.mp3" preload="auto" loop></audio>
+  <!-- Musik 3: saat video diputar sampai penutup -->
+  <audio id="music3" src="musik3.mp3" preload="auto" loop></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
