@@ -57,25 +57,29 @@
         <g transform="translate(4 0)"><path d="M30 14Q52 16 52 48L60 60H0L8 48Q8 16 30 14Z" fill="#ffcf40"/><path d="M16 46Q16 24 28 22" fill="none" stroke="#fff3b0" stroke-width="5"/><circle cx="30" cy="66" r="7" fill="#e0a420"/></g><g transform="translate(56 0)"><path d="M30 14Q52 16 52 48L60 60H0L8 48Q8 16 30 14Z" fill="#ffcf40"/><path d="M16 46Q16 24 28 22" fill="none" stroke="#fff3b0" stroke-width="5"/><circle cx="30" cy="66" r="7" fill="#e0a420"/></g>
         <path d="M60 14Q34 -2 40 16Q44 26 60 14Q86 -2 80 16Q76 26 60 14Z" fill="#e8394a"/>
       </svg>
-      <h1>Selamat<br>Tahun Baru<br><span>2027</span></h1>
-      <p> tahun depan OSN</p>
-      <svg class="snowman" viewBox="0 0 140 180" stroke="#1d2b53" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-        <ellipse cx="70" cy="170" rx="58" ry="8" fill="#9db8e6" stroke="none"/>
-        <path d="M30 104L6 86M14 92L10 78M110 104L134 80M124 90L136 92" fill="none" stroke="#6b4226" stroke-width="4"/>
-        <circle cx="70" cy="128" r="43" fill="#fff"/>
-        <path d="M105 104Q120 148 80 169Q112 160 113 128Q113 115 105 104Z" fill="#cfe0ff" stroke="none"/>
-        <circle cx="70" cy="60" r="36" fill="#fff"/>
-        <ellipse cx="56" cy="56" rx="6" ry="8" fill="#1d2b53"/><circle cx="58" cy="52" r="2.8" fill="#fff"/><circle cx="54" cy="60" r="1.3" fill="#fff"/><ellipse cx="84" cy="56" rx="6" ry="8" fill="#1d2b53"/><circle cx="86" cy="52" r="2.8" fill="#fff"/><circle cx="82" cy="60" r="1.3" fill="#fff"/>
-        <ellipse cx="44" cy="70" rx="7" ry="4" fill="#ff9fb2" stroke="none"/><ellipse cx="96" cy="70" rx="7" ry="4" fill="#ff9fb2" stroke="none"/>
-        <path d="M68 66L90 72L68 75Z" fill="#ff9a3c" stroke-width="2"/>
-        <path d="M60 80Q70 90 80 80" fill="none"/>
-        <path d="M40 88Q70 104 100 88L103 101Q70 118 37 101Z" fill="#e8394a"/>
-        <path d="M86 104L98 138L82 141L76 108Z" fill="#e8394a"/>
-        <path d="M38 36Q40 4 70 6Q100 4 102 36Z" fill="#e8394a"/>
-        <rect x="34" y="28" width="72" height="13" rx="6" fill="#fff"/>
-        <circle cx="70" cy="8" r="9" fill="#fff"/>
-        <circle cx="70" cy="125" r="4" fill="#1d2b53"/><circle cx="70" cy="142" r="4" fill="#1d2b53"/>
-      </svg>
+      <div class="title-wrap">
+        <h1>Selamat<br>Tahun Baru<br><span>2027</span></h1>
+        <div class="snowman-hanger">
+          <i></i>
+          <svg class="snowman" viewBox="0 0 140 180" stroke="#1d2b53" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M30 104L6 86M14 92L10 78M110 104L134 80M124 90L136 92" fill="none" stroke="#6b4226" stroke-width="4"/>
+            <circle cx="70" cy="128" r="43" fill="#fff"/>
+            <path d="M105 104Q120 148 80 169Q112 160 113 128Q113 115 105 104Z" fill="#cfe0ff" stroke="none"/>
+            <circle cx="70" cy="60" r="36" fill="#fff"/>
+            <ellipse cx="56" cy="56" rx="6" ry="8" fill="#1d2b53"/><circle cx="58" cy="52" r="2.8" fill="#fff"/><circle cx="54" cy="60" r="1.3" fill="#fff"/><ellipse cx="84" cy="56" rx="6" ry="8" fill="#1d2b53"/><circle cx="86" cy="52" r="2.8" fill="#fff"/><circle cx="82" cy="60" r="1.3" fill="#fff"/>
+            <ellipse cx="44" cy="70" rx="7" ry="4" fill="#ff9fb2" stroke="none"/><ellipse cx="96" cy="70" rx="7" ry="4" fill="#ff9fb2" stroke="none"/>
+            <path d="M68 66L90 72L68 75Z" fill="#ff9a3c" stroke-width="2"/>
+            <path d="M60 80Q70 90 80 80" fill="none"/>
+            <path d="M40 88Q70 104 100 88L103 101Q70 118 37 101Z" fill="#e8394a"/>
+            <path d="M86 104L98 138L82 141L76 108Z" fill="#e8394a"/>
+            <path d="M38 36Q40 4 70 6Q100 4 102 36Z" fill="#e8394a"/>
+            <rect x="34" y="28" width="72" height="13" rx="6" fill="#fff"/>
+            <circle cx="70" cy="8" r="9" fill="#fff"/>
+            <circle cx="70" cy="125" r="4" fill="#1d2b53"/><circle cx="70" cy="142" r="4" fill="#1d2b53"/>
+          </svg>
+        </div>
+      </div>
+      <p> semoga tahun depan bisa OSN</p>
       <svg class="gifts" viewBox="0 0 140 140" stroke="#1d2b53" stroke-width="3" stroke-linejoin="round">
         <ellipse cx="70" cy="130" rx="62" ry="8" fill="#9db8e6" stroke="none"/>
         <rect x="14" y="66" width="68" height="62" rx="5" fill="#4aa8ff"/>
@@ -93,8 +97,8 @@
     </section>
   </main>
 
-  <!-- Musik 1: saat hitung mundur -->
-  <audio id="music1" src="musik1.mp3" preload="auto" loop></audio>
+  <!-- Musik 1: diputar sampai habis -->
+  <audio id="music1" src="musik1.mp3" preload="auto"></audio>
   <!-- Musik 2: saat kembang api -->
   <audio id="music2" src="musik2.mp3" preload="auto" loop></audio>
   <!-- Musik 3: saat video diputar sampai penutup -->

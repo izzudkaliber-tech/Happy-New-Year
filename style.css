@@ -51,7 +51,7 @@ canvas { top: 0; height: 100%; pointer-events: none; }
   pointer-events: none;
 }
 
-#video.show { opacity: .35; }  /* 0.1 = sangat samar, 1 = jelas */
+#video.show { opacity: .35; } /* 0.1 = sangat samar, 1 = jelas */
 
 .screen {
   position: absolute;
@@ -82,15 +82,27 @@ button {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Hitungan mundur tepat di tengah */
+#countdown {
+  padding: 0;
+}
+
 #number {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
   font-family: "Caveat", "Segoe Print", cursive;
-  font-size: 80cqw;
+  font-size: min(68cqw, 45cqh);
   font-weight: bold;
   line-height: 1;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  transform-origin: center center;
   text-shadow: 0 0 20px #7fc4ff, 0 0 50px #3d8bff, 0 6px 0 #9cc4ee;
 }
 
-#number.pop { animation: pop 1s ease-out; }
+#number.pop { animation: pop 1s ease-out forwards; }
 
 h1 {
   font-size: 13cqw;
@@ -147,15 +159,57 @@ h2 {
   transform-origin: top;
 }
 
-.snowman, .gifts { position: absolute; bottom: 2cqh; }
-.snowman { left: 2cqw; width: 40cqw; animation: bounce 1.8s ease-in-out infinite alternate; }
-.gifts { right: 2cqw; width: 36cqw; }
+.title-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.title-wrap h1,
+#greeting p {
+  position: relative;
+  z-index: 1; /* pastikan semua tulisan selalu di depan tali/hiasan */
+}
+
+.snowman-hanger {
+  position: absolute;
+  top: 47%;     /* menggantung tepat di bawah huruf "T" pada "Tahun Baru" */
+  left: -11cqw; /* setengah lebar boneka (22cqw) agar tali lurus di tepi tulisan */
+  width: 22cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+  filter: drop-shadow(0 0 6px #7fd0ff);
+  animation: swing-soft 2.8s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.snowman-hanger i {
+  width: 1.5px;
+  height: 27cqh; /* ubah angka ini kalau mau boneka lebih naik/turun */
+  background: #cfe8ff;
+}
+
+.snowman-hanger .snowman {
+  position: static;
+  width: 100%;
+  margin-top: -0.6cqh; /* sambungkan tali ke pom-pom topi */
+}
+
+.gifts {
+  position: absolute;
+  bottom: 2cqh;
+  right: 2cqw;
+  width: 36cqw;
+}
 
 @keyframes swing {
   from { transform: rotate(-6deg); }
   to   { transform: rotate(6deg); }
 }
 
-@keyframes bounce {
-  to { transform: translateY(-1.5cqh); }
+@keyframes swing-soft {
+  from { transform: rotate(-4deg); }
+  to   { transform: rotate(4deg); }
 }

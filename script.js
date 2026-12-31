@@ -1,7 +1,8 @@
 // ====== PENGATURAN ======
-const LAMA_KEMBANG_API = 12;  // detik tembakan kembang api
-const LAMA_UCAPAN = 4;        // detik ucapan tampil sebelum video
-const LAMA_VIDEO = 30;        // detik video diputar
+const LAMA_KEMBANG_API = 12; // detik tembakan kembang api
+const LAMA_UCAPAN = 4;       // detik ucapan tampil sebelum video
+const LAMA_VIDEO = 30;       // detik video diputar
+const FADE_MUSIK_1 = 3;      // detik terakhir musik 1 mengecil perlahan
 // ========================
 
 const COLORS = ["#ff2d55", "#ff9500", "#ffe600", "#39ff6a", "#00e5ff", "#3d7bff", "#b44dff", "#ff4dd2", "#ffffff"];
@@ -55,7 +56,7 @@ function launch(x, targetY, duration) {
 function addSpark(x, y, vx, vy, color, options = {}) {
   sparks.push({
     x, y, vx, vy, color,
-    color2: options.color2 || null,  // warna berubah di tengah jalan
+    color2: options.color2 || null, // warna berubah di tengah jalan
     life: 1,
     decay: options.decay || random(0.009, 0.015),
     size: options.size || 2,
@@ -162,6 +163,20 @@ function drawSnow(step) {
   });
 }
 
+/* ---------- Fade out musik 1 ---------- */
+function updateMusic1Fade() {
+  if (FADE_MUSIK_1 <= 0 || music1.paused || music1.ended || !Number.isFinite(music1.duration) || music1.duration <= 0) {
+    return;
+  }
+  const fadeDuration = Math.min(FADE_MUSIK_1, music1.duration);
+  const remaining = music1.duration - music1.currentTime;
+  if (remaining <= fadeDuration) {
+    music1.volume = Math.max(0, Math.min(1, remaining / fadeDuration));
+  } else if (music1.volume !== 1) {
+    music1.volume = 1;
+  }
+}
+
 /* ---------- Animasi utama ---------- */
 function circle(x, y, radius, color) {
   ctx.fillStyle = color;
@@ -245,6 +260,7 @@ function animate(time) {
     return true;
   });
 
+  updateMusic1Fade();
   drawSnow(step);
 }
 
@@ -258,8 +274,10 @@ async function start() {
   running = true;
   finished = false;
 
-  // Hentikan musik 3 (saat diputar ulang), lalu mulai musik 1
+  // Hentikan musik 3 (saat diputar ulang), lalu mulai musik 1 sampai habis (tanpa diulang)
   music3.pause();
+  music1.loop = false;
+  music1.volume = 1;
   music1.currentTime = 0;
   music1.play().catch(() => console.log("File musik1.mp3 belum ada"));
 
@@ -281,8 +299,7 @@ async function start() {
     await wait(1);
   }
 
-  // 2. Kembang api: musik 1 berhenti, musik 2 mulai
-  music1.pause();
+  // 2. Kembang api langsung jalan tanpa jeda; musik 2 ditumpuk dengan sisa musik 1
   music2.muted = false;
   music2.currentTime = 0;
   music2.play().catch(() => console.log("File musik2.mp3 belum ada"));
@@ -300,7 +317,7 @@ async function start() {
   await wait(0.6);
   ctx.clearRect(0, 0, width, height); // bersihkan sisa cahaya tipis
 
-  // 3. Ucapan (tanpa musik)
+  // 3. Ucapan (tanpa musik 2; jika musik 1 belum habis akan lanjut sampai selesai sendiri)
   music2.pause();
   showScreen("greeting");
   await wait(LAMA_UCAPAN);
